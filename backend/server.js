@@ -6,6 +6,8 @@ const requestLogger = require('./middleware/requestLogger');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const authRoutes = require('./routes/authRoutes');
+const hubRoutes = require('./routes/hubRoutes');
+const parcelRoutes = require('./routes/parcelRoutes');
 
 const app = express();
 
@@ -13,11 +15,13 @@ const app = express();
 app.use(requestLogger);
 
 // 2. CORS and JSON body parser
-app.use(cors());
+app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use(express.json());
 
 // 3. API routers
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/hubs', hubRoutes);
+app.use('/api/v1/parcels', parcelRoutes);
 
 // 4. 404 handler
 app.use(notFound);

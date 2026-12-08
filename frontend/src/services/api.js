@@ -50,6 +50,10 @@ export function getHubs() {
   return apiRequest('/hubs', { method: 'GET' });
 }
 
+export function toggleHubOperational(hubId, token) {
+  return apiRequest(`/hubs/${hubId}`, { method: 'PATCH' }, token);
+}
+
 export function bookParcel(parcelData, token) {
   return apiRequest(
     '/parcels',
@@ -65,6 +69,21 @@ export function getMyParcels(token) {
   return apiRequest('/parcels/my', { method: 'GET' }, token);
 }
 
+export function getAllParcels(token) {
+  return apiRequest('/parcels', { method: 'GET' }, token);
+}
+
 export function cancelParcel(parcelId, token) {
   return apiRequest(`/parcels/${parcelId}/cancel`, { method: 'PATCH' }, token);
+}
+
+export function updateParcelStatus(parcelId, status, token) {
+  return apiRequest(
+    `/parcels/${parcelId}/status`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    },
+    token
+  );
 }
