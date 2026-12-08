@@ -8,8 +8,12 @@ const errorHandler = require('./middleware/errorHandler');
 const authRoutes = require('./routes/authRoutes');
 const hubRoutes = require('./routes/hubRoutes');
 const parcelRoutes = require('./routes/parcelRoutes');
+const registerNotificationListeners = require('./listeners/notificationListener');
 
 const app = express();
+
+// Register EventEmitter listeners once at server startup
+registerNotificationListeners();
 
 // 1. Global request logger
 app.use(requestLogger);
